@@ -21,7 +21,6 @@ from music_assistant_models.errors import (
     ActionUnavailable,
     InvalidCommand,
     InvalidDataError,
-    MusicAssistantError,
     PlayerUnavailableError,
 )
 from music_assistant_models.media_items import AudioFormat
@@ -172,7 +171,7 @@ class RoomCorrectionController(CoreController):
                     session.player_id,
                     session.session_id,
                 )
-            except MusicAssistantError, OSError:
+            except Exception:
                 self.logger.exception(
                     "Could not restore player %s of session %s",
                     session.player_id,
